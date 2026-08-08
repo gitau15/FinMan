@@ -1,5 +1,5 @@
 {
-  "name": "FinMan",
-  "description": "A privacy-first, local-only M-Pesa transaction tracker and budget manager.",
+  "name": "Runway 21",
+  "description": "Offline-first, local-only personal cashflow PWA for a 21-week financial plan.",
   "requestFramePermissions": []
 }

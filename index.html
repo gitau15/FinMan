@@ -2,40 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M-Pesa Budgeter</title>
-    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Runway 21 — Cashflow Plan</title>
+    <meta name="description" content="Offline-first personal cashflow planner for a 21-week financial runway." />
     <meta name="theme-color" content="#10b981" />
-    <script>
-      // Defensive check to prevent libraries from trying to overwrite read-only fetch
-      (function() {
-        try {
-          const descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
-          if (descriptor && !descriptor.writable && !descriptor.set && descriptor.configurable) {
-            const originalFetch = window.fetch;
-            Object.defineProperty(window, 'fetch', {
-              writable: true,
-              configurable: true,
-              enumerable: true,
-              value: originalFetch
-            });
-          }
-        } catch (e) {
-          console.warn('M-Pesa Budgeter: Could not redefine fetch property', e);
-        }
-      })();
-    </script>
+
+    <!-- iOS / standalone install support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Runway 21" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js');
-        });
-      }
-    </script>
   </body>
 </html>
-
